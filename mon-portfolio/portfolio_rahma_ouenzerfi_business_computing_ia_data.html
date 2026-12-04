@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahma Ouenzerfi — Business Computing, IA, Data & Développement Logiciel</title>
+  <meta name="description" content="Portfolio personnel de Rahma Ouenzerfi, étudiante en dernière année de Business Computing (E-Business & Business Intelligence) à l'ESSECT Tunis. À la recherche d'un stage PFE (Février – Juin 2027)." />
+
+  <!-- Google Fonts: Typographie éditoriale + Sans-serif moderne + Monospace technique -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F8F1E7',
+            creamDark: '#EFE4D4',
+            terracotta: '#A84F32',
+            terracottaDark: '#8B3E25',
+            olive: '#4C6749',
+            deepBlue: '#344C67',
+            softGold: '#D6B77A',
+            warmBeige: '#E9C98B',
+            ink: '#23282D',
+            inkMuted: '#535A61',
+          },
+          fontFamily: {
+            editorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Texture papier éditoriale subtile et règles typographiques */
+    body {
+      background-color: #F8F1E7;
+      color: #23282D;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-image: radial-gradient(rgba(52, 76, 103, 0.06) 1px, transparent 0);
+      background-size: 28px 28px;
+      overflow-x: hidden;
+    }
+
+    .editorial-card {
+      background: rgba(255, 252, 247, 0.88);
+      border: 1px solid rgba(52, 76, 103, 0.14);
+      box-shadow: 0 10px 30px -12px rgba(35, 40, 45, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    }
+
+    .editorial-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px -14px rgba(168, 79, 50, 0.16);
+      border-color: rgba(168, 79, 50, 0.35);
+    }
+
+    /* Animations discrètes au défilement */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Motif géométrique vintage-tech subtil */
+    .blueprint-grid {
+      background-image:
+        linear-gradient(to right, rgba(52, 76, 103, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(52, 76, 103, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Barre de défilement personnalisée */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F8F1E7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6B77A;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #A84F32;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-cream">
+
+  <!-- Notification flottante (Toast) pour actions utilisateur -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 rounded-2xl bg-deepBlue px-5 py-3.5 text-sm font-medium text-cream shadow-xl border border-softGold/40 transition-all duration-300">
+    <span class="h-2.5 w-2.5 rounded-full bg-warmBeige"></span>
+    <span id="toast-message">Action effectuée</span>
+  </div>
+
+  <!-- Barre de navigation éditoriale sticky -->
+  <header class="sticky top-0 z-40 border-b border-deepBlue/10 bg-cream/90 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8">
+      <!-- Signature éditoriale -->
+      <a href="#home" class="group flex items-center gap-3">
+        <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-terracotta/30 bg-terracotta text-cream font-editorial text-xl font-bold tracking-wider transition-transform duration-300 group-hover:rotate-3">
+          RO
+        </span>
+        <div>
+          <span class="block font-editorial text-xl font-bold tracking-tight text-deepBlue">Rahma Ouenzerfi</span>
+          <span class="block font-mono text-[11px] uppercase tracking-widest text-inkMuted">Business Computing · Portfolio</span>
+        </div>
+      </a>
+
+      <!-- Navigation Desktop -->
+      <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-inkMuted">
+        <a href="#about" class="hover:text-terracotta transition-colors">02. À propos</a>
+        <a href="#education" class="hover:text-terracotta transition-colors">03. Formation</a>
+        <a href="#skills" class="hover:text-terracotta transition-colors">04. Compétences</a>
+        <a href="#projects" class="hover:text-terracotta transition-colors">05. Projets</a>
+        <a href="#experience" class="hover:text-terracotta transition-colors">06. Parcours</a>
+        <a href="#certifications" class="hover:text-terracotta transition-colors">07. Certifications</a>
+        <a href="#contact" class="rounded-full bg-deepBlue px-4 py-2 text-cream hover:bg-terracotta transition-colors">08. Contact</a>
+      </nav>
+
+      <!-- Bouton Menu Mobile -->
+      <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="lg:hidden rounded-xl border border-deepBlue/20 p-2.5 text-deepBlue hover:bg-warmBeige/30 transition-colors">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Menu Mobile Déroulant -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-deepBlue/10 bg-cream px-6 py-5 space-y-3">
+      <a href="#home" class="block py-1.5 text-sm font-medium text-deepBlue hover:text-terracotta">01 — Accueil</a>
+      <a href="#about" class="block py-1.5 text-sm font-medium text-deepBlue hover:text-terracotta">02 — À propos</a>
+      <a href="#education" class="block py-1.5 text-sm font-medium text-deepBlue hover:text-terracotta">03 — Formation</a>
+      <a href="#skills" class="block py-1.5 text-sm font-medium text-deepBlue hover:text-terracotta">04 — Compétences</a>
+      <a href="#projects" class="block py-1.5 text-sm font-medium text-deepBlue hover:text-terracotta">05 — Projets</a>
+      <a href="#experience" class="block py-1.5 text-sm font-medium text-deepBlue hover:text-terracotta">06 — Expérience & Activités</a>
+      <a href="#certifications" class="block py-1.5 text-sm font-medium text-deepBlue hover:text-terracotta">07 — Certifications & Langues</a>
+      <a href="#contact" class="block py-1.5 text-sm font-semibold text-terracotta">08 — Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         01 — HOME / INTRODUCTION
+    ====================================================================== -->
+    <section id="home" class="relative pt-12 pb-20 sm:pt-20 sm:pb-28">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <!-- Sur-titre éditorial -->
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-deepBlue/15 pb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="inline-block h-2.5 w-2.5 rounded-full bg-olive"></span>
+            <span class="font-mono text-xs uppercase tracking-widest text-olive font-medium">
+              Stage PFE recherché · Février – Juin 2027 (4 mois)
+            </span>
+          </div>
+          <span class="font-mono text-xs text-inkMuted">Édition 2026 — Tunis, Tunisie</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          <!-- Colonne gauche : Identité & Accroche -->
+          <div class="lg:col-span-7 space-y-6">
+            <p class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta">
+              01 — Portfolio Personnel
+            </p>
+
+            <h1 class="font-editorial text-5xl font-bold leading-[1.05] tracking-tight text-deepBlue sm:text-6xl lg:text-7xl">
+              Rahma <span class="italic font-semibold text-terracotta">Ouenzerfi</span>
+            </h1>
+
+            <p class="text-lg font-semibold leading-snug text-deepBlue/90 sm:text-xl">
+              Étudiante en fin de cycle — Business Computing (E-Business & Business Intelligence)
+              <span class="block mt-1 font-normal text-olive">IA, Data & Développement Logiciel</span>
+            </p>
+
+            <p class="max-w-2xl text-base leading-relaxed text-inkMuted sm:text-lg">
+              Étudiante en dernière année de Licence en Business Computing à l’<strong class="font-semibold text-ink">ESSECT Tunis</strong>, spécialisée en E-Business et passionnée par l’<strong class="font-semibold text-ink">Intelligence Artificielle</strong>, la <strong class="font-semibold text-ink">Data</strong> et le <strong class="font-semibold text-ink">développement logiciel</strong>. Je conçois des solutions structurées qui relient l’analyse des besoins métiers aux architectures techniques modernes.
+            </p>
+
+            <!-- Boutons d'action -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#projects" class="inline-flex items-center gap-2.5 rounded-full bg-terracotta px-7 py-3.5 text-sm font-semibold text-cream shadow-md shadow-terracotta/20 hover:bg-terracottaDark transition-all duration-300">
+                <span>Découvrir mes projets</span>
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+
+              <button id="download-cv-btn" type="button" class="inline-flex items-center gap-2.5 rounded-full border border-deepBlue/30 bg-white/70 px-7 py-3.5 text-sm font-semibold text-deepBlue hover:border-deepBlue hover:bg-deepBlue hover:text-cream transition-all duration-300">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                <span>Télécharger mon CV</span>
+              </button>
+            </div>
+
+            <!-- Repères rapides issus du CV -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-deepBlue/10">
+              <div>
+                <span class="block font-editorial text-2xl font-bold text-deepBlue sm:text-3xl">5 Projets</span>
+                <span class="text-xs text-inkMuted">Web, Desktop, IA & Data</span>
+              </div>
+              <div>
+                <span class="block font-editorial text-2xl font-bold text-terracotta sm:text-3xl">ESSECT</span>
+                <span class="text-xs text-inkMuted">Business Computing · E-Business</span>
+              </div>
+              <div>
+                <span class="block font-editorial text-2xl font-bold text-olive sm:text-3xl">PFE 2027</span>
+                <span class="text-xs text-inkMuted">4 mois · Fév – Juin 2027</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne droite : Composition visuelle créative (Intersection Business & Technology) -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-3xl border border-deepBlue/15 bg-white/80 p-6 sm:p-8 shadow-lg blueprint-grid">
+              <!-- Étiquettes éditoriales flottantes -->
+              <div class="mb-4 flex items-center justify-between text-xs font-mono text-deepBlue/70">
+                <span>FIG. 01 — SYSTÈME HYBRIDE</span>
+                <span class="rounded-full bg-warmBeige/50 px-2.5 py-0.5 text-ink">BUSINESS × TECH</span>
+              </div>
+
+              <!-- Illustration SVG géométrique sur-mesure -->
+              <svg viewBox="0 0 400 340" class="w-full h-auto" role="img" aria-label="Diagramme éditorial représentant la rencontre entre Business, Data et Technologie">
+                <!-- Cadres géométriques doux -->
+                <rect x="24" y="24" width="352" height="292" rx="20" fill="#F8F1E7" stroke="#344C67" stroke-width="1.2" stroke-dasharray="4 4" />
+                
+                <!-- Cercle Business (Terracotta) -->
+                <circle cx="150" cy="145" r="82" fill="#A84F32" fill-opacity="0.12" stroke="#A84F32" stroke-width="1.8" />
+                <!-- Cercle Technologie & Développement (Bleu profond) -->
+                <circle cx="250" cy="145" r="82" fill="#344C67" fill-opacity="0.12" stroke="#344C67" stroke-width="1.8" />
+                <!-- Cercle Data & Intelligence Artificielle (Vert olive) -->
+                <circle cx="200" cy="218" r="78" fill="#4C6749" fill-opacity="0.14" stroke="#4C6749" stroke-width="1.8" />
+
+                <!-- Nœuds et connexions réseau -->
+                <line x1="150" y1="145" x2="250" y2="145" stroke="#344C67" stroke-width="1.5" />
+                <line x1="150" y1="145" x2="200" y2="218" stroke="#A84F32" stroke-width="1.5" />
+                <line x1="250" y1="145" x2="200" y2="218" stroke="#4C6749" stroke-width="1.5" />
+
+                <!-- Centre d'intersection (Doré doux) -->
+                <circle cx="200" cy="170" r="24" fill="#E9C98B" stroke="#23282D" stroke-width="1.5" />
+                <circle cx="200" cy="170" r="6" fill="#A84F32" />
+
+                <!-- Points cardinaux des nœuds -->
+                <circle cx="150" cy="145" r="5" fill="#A84F32" />
+                <circle cx="250" cy="145" r="5" fill="#344C67" />
+                <circle cx="200" cy="218" r="5" fill="#4C6749" />
+
+                <!-- Libellés intégrés -->
+                <text x="115" y="102" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#A84F32" text-anchor="middle">E-BUSINESS</text>
+                <text x="115" y="116" font-family="JetBrains Mono, monospace" font-size="9" fill="#535A61" text-anchor="middle">Besoins Métiers</text>
+
+                <text x="286" y="102" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#344C67" text-anchor="middle">SOFTWARE</text>
+                <text x="286" y="116" font-family="JetBrains Mono, monospace" font-size="9" fill="#535A61" text-anchor="middle">Web · Mobile · OOP</text>
+
+                <text x="200" y="268" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="#4C6749" text-anchor="middle">DATA & IA</text>
+                <text x="200" y="282" font-family="JetBrains Mono, monospace" font-size="9" fill="#535A61" text-anchor="middle">BI · SQL · LLMs</text>
+              </svg>
+
+              <div class="mt-4 flex items-center justify-between border-t border-deepBlue/10 pt-3 text-xs text-inkMuted">
+                <span>Architecture & Analyse</span>
+                <span class="font-mono text-deepBlue font-medium">UML · MVC · BI · IA</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         02 — ABOUT ME
+    ====================================================================== -->
+    <section id="about" class="py-20 border-t border-deepBlue/10 bg-creamDark/45">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 reveal">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <!-- Titre éditorial asymétrique -->
+          <div class="lg:col-span-4 space-y-4">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta">02 — À propos</span>
+            <h2 class="font-editorial text-4xl font-bold text-deepBlue sm:text-5xl leading-tight">
+              Une approche réfléchie entre <span class="italic text-terracotta">analyse</span> et création logicielle.
+            </h2>
+            <div class="h-1 w-16 rounded-full bg-softGold"></div>
+          </div>
+
+          <!-- Récit & Cartes de valeurs -->
+          <div class="lg:col-span-8 space-y-6">
+            <div class="editorial-card rounded-3xl p-7 sm:p-9 space-y-4 text-base leading-relaxed text-inkMuted">
+              <p>
+                Actuellement en dernière année de <strong class="text-ink font-semibold">Licence en Business Computing (parcours E-Business)</strong> à l’École Supérieure des Sciences Économiques et Commerciales de Tunis (<strong class="text-ink font-semibold">ESSECT</strong>), je construis un profil hybride capable de comprendre les enjeux d’une organisation tout en développant des solutions informatiques fiables.
+              </p>
+              <p>
+                À travers mes projets académiques et personnels, j’ai acquis une expérience pratique en développement web et mobile (<strong class="text-ink font-semibold">HTML5, CSS3, JavaScript, PHP, Python, Java, Dart/Flutter, React</strong>) ainsi qu’en gestion de bases de données relationnelles (<strong class="text-ink font-semibold">Oracle SQL, PL/SQL, MySQL, Supabase</strong>).
+              </p>
+              <p>
+                Mon objectif est de rejoindre une équipe collaborative dans le cadre d’un <strong class="text-terracotta font-semibold">stage PFE de 4 mois (Février – Juin 2027)</strong> en Intelligence Artificielle, Data ou Développement Logiciel, afin de mettre mes compétences techniques au service de projets concrets et de continuer à apprendre avec rigueur.
+              </p>
+            </div>
+
+            <!-- Trois piliers personnels issus du CV -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div class="rounded-2xl border border-olive/20 bg-white/75 p-5">
+                <span class="font-mono text-xs text-olive font-semibold">01 / VISION</span>
+                <h3 class="mt-2 font-editorial text-xl font-bold text-deepBlue">Business & Data</h3>
+                <p class="mt-1.5 text-sm text-inkMuted">Relier la modélisation des systèmes d’information (UML, BI, Data Warehousing) aux décisions métiers.</p>
+              </div>
+
+              <div class="rounded-2xl border border-terracotta/20 bg-white/75 p-5">
+                <span class="font-mono text-xs text-terracotta font-semibold">02 / MÉTHODE</span>
+                <h3 class="mt-2 font-editorial text-xl font-bold text-deepBlue">Structure & Clarté</h3>
+                <p class="mt-1.5 text-sm text-inkMuted">Conception propre (OOP, architecture MVC, Agile/Scrum) guidée par l’organisation et le souci du détail.</p>
+              </div>
+
+              <div class="rounded-2xl border border-deepBlue/20 bg-white/75 p-5">
+                <span class="font-mono text-xs text-deepBlue font-semibold">03 / CENTRES D'INTÉRÊT</span>
+                <h3 class="mt-2 font-editorial text-xl font-bold text-deepBlue">Curiosité & Design</h3>
+                <p class="mt-1.5 text-sm text-inkMuted">Lecture, design minimaliste et exploration d’outils de productivité et d’intelligence artificielle.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         03 — EDUCATION
+    ====================================================================== -->
+    <section id="education" class="py-20 border-t border-deepBlue/10">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 reveal">
+        <div class="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta">03 — Parcours Académique</span>
+            <h2 class="mt-2 font-editorial text-4xl font-bold text-deepBlue sm:text-5xl">Formation & Diplômes</h2>
+          </div>
+          <p class="font-mono text-xs text-inkMuted">Tunis, Tunisie · 2024 — 2027</p>
+        </div>
+
+        <div class="relative space-y-8 border-l-2 border-softGold pl-6 sm:pl-10 ml-2">
+          <!-- Formation 1 : Licence Business Computing -->
+          <article class="editorial-card relative rounded-3xl p-6 sm:p-8">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-8 flex h-4 w-4 items-center justify-center rounded-full bg-terracotta ring-4 ring-cream"></span>
+
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <span class="inline-block rounded-full bg-terracotta/10 px-3 py-1 font-mono text-xs font-medium text-terracotta">
+                  2025 – 2027 · En cours (Dernière année)
+                </span>
+                <h3 class="mt-3 font-editorial text-2xl font-bold text-deepBlue sm:text-3xl">
+                  Licence en Business Computing — Parcours E-Business
+                </h3>
+                <p class="mt-1 text-sm font-medium text-olive">
+                  École Supérieure des Sciences Économiques et Commerciales de Tunis (ESSECT) — Université de Tunis, Montfleury, Tunisie
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-6 border-t border-deepBlue/10 pt-5">
+              <p class="font-mono text-xs uppercase tracking-wider text-deepBlue mb-3">
+                Enseignements clés suivis :
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">Data Warehousing</span>
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">Business Intelligence</span>
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">Systèmes de Bases de Données (Oracle SQL, PL/SQL)</span>
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">Programmation Orientée Objet (Java)</span>
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">Développement Web (PHP/Laravel, HTML5, CSS3, JavaScript, React)</span>
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">Développement Mobile (Flutter)</span>
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">Analyse des Systèmes d'Information (UML)</span>
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">Intelligence Artificielle (IA)</span>
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">Algorithmes & Structures de Données</span>
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">Statistiques</span>
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">E-Business & Marketing Digital</span>
+                <span class="rounded-xl bg-cream px-3 py-1.5 text-xs font-medium text-ink border border-deepBlue/10">Gestion de Projet (Agile/Scrum)</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Formation 2 : Baccalauréat -->
+          <article class="editorial-card relative rounded-3xl p-6 sm:p-8">
+            <span class="absolute -left-[33px] sm:-left-[49px] top-8 flex h-4 w-4 items-center justify-center rounded-full bg-deepBlue ring-4 ring-cream"></span>
+
+            <span class="inline-block rounded-full bg-deepBlue/10 px-3 py-1 font-mono text-xs font-medium text-deepBlue">
+              2024 · Session Principale
+            </span>
+            <h3 class="mt-3 font-editorial text-2xl font-bold text-deepBlue sm:text-3xl">
+              Baccalauréat en Sciences Expérimentales
+            </h3>
+            <p class="mt-1 text-sm font-medium text-olive">
+              Lycée Sadiki (Sadeki), Tunis, Tunisie
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         04 — SKILLS
+    ====================================================================== -->
+    <section id="skills" class="py-20 border-t border-deepBlue/10 bg-creamDark/45">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 reveal">
+        <div class="mb-12 max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta">04 — Savoir-faire</span>
+          <h2 class="mt-2 font-editorial text-4xl font-bold text-deepBlue sm:text-5xl">Compétences & Technologies</h2>
+          <p class="mt-3 text-sm sm:text-base text-inkMuted">
+            Cartographie organisée des compétences techniques, analytiques et transversales mobilisées dans mes projets.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <!-- Catégorie 1 : Technical Skills (Concepts & Génie Logiciel) -->
+          <div class="editorial-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs uppercase tracking-wider text-terracotta font-semibold">Technical Skills</span>
+              <span class="h-2.5 w-2.5 rounded-full bg-terracotta"></span>
+            </div>
+            <h3 class="font-editorial text-2xl font-bold text-deepBlue mb-4">Architecture & Ingénierie</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-lg bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracottaDark">Programmation Orientée Objet (OOP)</span>
+              <span class="rounded-lg bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracottaDark">Architecture MVC</span>
+              <span class="rounded-lg bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracottaDark">Architecture 3 couches</span>
+              <span class="rounded-lg bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracottaDark">Opérations CRUD</span>
+              <span class="rounded-lg bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracottaDark">UML (Use Case, Class, Sequence, Activity)</span>
+              <span class="rounded-lg bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracottaDark">PlantUML</span>
+              <span class="rounded-lg bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracottaDark">draw.io</span>
+              <span class="rounded-lg bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracottaDark">Agile / Scrum</span>
+              <span class="rounded-lg bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracottaDark">Jira</span>
+              <span class="rounded-lg bg-terracotta/10 px-3 py-1 text-xs font-medium text-terracottaDark">Git & GitHub</span>
+            </div>
+          </div>
+
+          <!-- Catégorie 2 : Programming & Development -->
+          <div class="editorial-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs uppercase tracking-wider text-deepBlue font-semibold">Programming & Dev</span>
+              <span class="h-2.5 w-2.5 rounded-full bg-deepBlue"></span>
+            </div>
+            <h3 class="font-editorial text-2xl font-bold text-deepBlue mb-4">Langages, Web & Mobile</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">Python</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">Java</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">PHP</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">SQL</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">JavaScript</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">TypeScript</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">Dart</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">React.js & Vite</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">Laravel & Blade</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">HTML5 & CSS3</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">Tailwind CSS</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">Bootstrap 5</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">JavaFX & FXML</span>
+              <span class="rounded-lg bg-deepBlue/10 px-3 py-1 text-xs font-medium text-deepBlue">Flutter</span>
+            </div>
+          </div>
+
+          <!-- Catégorie 3 : Data & Business Intelligence -->
+          <div class="editorial-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs uppercase tracking-wider text-olive font-semibold">Data & BI</span>
+              <span class="h-2.5 w-2.5 rounded-full bg-olive"></span>
+            </div>
+            <h3 class="font-editorial text-2xl font-bold text-deepBlue mb-4">Bases de Données & Décisionnel</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-lg bg-olive/10 px-3 py-1 text-xs font-medium text-olive">Oracle SQL</span>
+              <span class="rounded-lg bg-olive/10 px-3 py-1 text-xs font-medium text-olive">PL/SQL</span>
+              <span class="rounded-lg bg-olive/10 px-3 py-1 text-xs font-medium text-olive">MySQL</span>
+              <span class="rounded-lg bg-olive/10 px-3 py-1 text-xs font-medium text-olive">Supabase (Database, Auth, Storage)</span>
+              <span class="rounded-lg bg-olive/10 px-3 py-1 text-xs font-medium text-olive">PDO</span>
+              <span class="rounded-lg bg-olive/10 px-3 py-1 text-xs font-medium text-olive">phpMyAdmin</span>
+              <span class="rounded-lg bg-olive/10 px-3 py-1 text-xs font-medium text-olive">Data Warehousing</span>
+              <span class="rounded-lg bg-olive/10 px-3 py-1 text-xs font-medium text-olive">Business Intelligence</span>
+              <span class="rounded-lg bg-olive/10 px-3 py-1 text-xs font-medium text-olive">Power BI (Level 1)</span>
+            </div>
+          </div>
+
+          <!-- Catégorie 4 : Tools & Technologies -->
+          <div class="editorial-card rounded-3xl p-6 sm:p-7 md:col-span-1 lg:col-span-2">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs uppercase tracking-wider text-terracotta font-semibold">Tools & Technologies</span>
+              <span class="h-2.5 w-2.5 rounded-full bg-softGold"></span>
+            </div>
+            <h3 class="font-editorial text-2xl font-bold text-deepBlue mb-4">Environnements, Automatisation, IA & Domaines</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-lg bg-warmBeige/40 px-3 py-1.5 text-xs font-medium text-ink">IntelliJ IDEA</span>
+              <span class="rounded-lg bg-warmBeige/40 px-3 py-1.5 text-xs font-medium text-ink">VS Code</span>
+              <span class="rounded-lg bg-warmBeige/40 px-3 py-1.5 text-xs font-medium text-ink">Android Studio</span>
+              <span class="rounded-lg bg-warmBeige/40 px-3 py-1.5 text-xs font-medium text-ink">n8n (Automatisation)</span>
+              <span class="rounded-lg bg-warmBeige/40 px-3 py-1.5 text-xs font-medium text-ink">Outils IA : Gemini, ChatGPT, Claude</span>
+              <span class="rounded-lg bg-warmBeige/40 px-3 py-1.5 text-xs font-medium text-ink">Canva (Identités visuelles)</span>
+              <span class="rounded-lg bg-warmBeige/40 px-3 py-1.5 text-xs font-medium text-ink">Minimalist UI Design</span>
+              <span class="rounded-lg bg-warmBeige/40 px-3 py-1.5 text-xs font-medium text-ink">E-Commerce Operations</span>
+              <span class="rounded-lg bg-warmBeige/40 px-3 py-1.5 text-xs font-medium text-ink">Digital Marketing</span>
+            </div>
+          </div>
+
+          <!-- Catégorie 5 : Soft Skills -->
+          <div class="editorial-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs uppercase tracking-wider text-deepBlue font-semibold">Soft Skills</span>
+              <span class="h-2.5 w-2.5 rounded-full bg-terracotta"></span>
+            </div>
+            <h3 class="font-editorial text-2xl font-bold text-deepBlue mb-4">Qualités Humaines</h3>
+            <ul class="space-y-2 text-sm text-inkMuted">
+              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-terracotta"></span>Esprit analytique</li>
+              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-olive"></span>Sens de l'organisation</li>
+              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-deepBlue"></span>Gestion du temps</li>
+              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-softGold"></span>Travail en équipe</li>
+              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-terracotta"></span>Souci du détail</li>
+              <li class="flex items-center gap-2.5"><span class="h-1.5 w-1.5 rounded-full bg-olive"></span>Adaptabilité</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         05 — PROJECTS
+    ====================================================================== -->
+    <section id="projects" class="py-20 border-t border-deepBlue/10">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 reveal">
+        <div class="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta">05 — Réalisations</span>
+            <h2 class="mt-2 font-editorial text-4xl font-bold text-deepBlue sm:text-5xl">Projets Sélectionnés</h2>
+            <p class="mt-2 max-w-2xl text-sm sm:text-base text-inkMuted">
+              Découvrez mes applications web, desktop et solutions intégrant l’intelligence artificielle, conçues avec une architecture logicielle structurée.
+            </p>
+          </div>
+
+          <!-- Filtres interactifs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrer les projets">
+            <button type="button" data-filter="all" class="filter-btn active rounded-full bg-deepBlue px-4 py-2 text-xs font-semibold text-cream transition-colors">
+              Tous (5)
+            </button>
+            <button type="button" data-filter="ai" class="filter-btn rounded-full border border-deepBlue/20 bg-white/70 px-4 py-2 text-xs font-semibold text-deepBlue hover:border-terracotta transition-colors">
+              IA & Automatisation
+            </button>
+            <button type="button" data-filter="web" class="filter-btn rounded-full border border-deepBlue/20 bg-white/70 px-4 py-2 text-xs font-semibold text-deepBlue hover:border-terracotta transition-colors">
+              Web Full-Stack
+            </button>
+            <button type="button" data-filter="desktop" class="filter-btn rounded-full border border-deepBlue/20 bg-white/70 px-4 py-2 text-xs font-semibold text-deepBlue hover:border-terracotta transition-colors">
+              Desktop Java
+            </button>
+          </div>
+        </div>
+
+        <!-- Grille des 5 projets réels -->
+        <div id="projects-grid" class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <!-- Injecté dynamiquement par JavaScript à partir des données exactes -->
+        </div>
+
+        <!-- Lien global vers GitHub -->
+        <div class="mt-12 rounded-3xl border border-deepBlue/15 bg-white/75 p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 class="font-editorial text-2xl font-bold text-deepBlue">Explorer les dépôts et le code source</h3>
+            <p class="text-sm text-inkMuted">Retrouvez mes travaux et mon suivi de versions directement sur mon profil GitHub.</p>
+          </div>
+          <a href="https://github.com/rahmawenzerfi-maker" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 rounded-full bg-deepBlue px-6 py-3 text-sm font-semibold text-cream hover:bg-terracotta transition-colors">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+            <span>github.com/rahmawenzerfi-maker</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         06 — EXPERIENCE & ACTIVITIES
+    ====================================================================== -->
+    <section id="experience" class="py-20 border-t border-deepBlue/10 bg-creamDark/45">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 reveal">
+        <div class="mb-12">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta">06 — Expérience Pratique & Engagements</span>
+          <h2 class="mt-2 font-editorial text-4xl font-bold text-deepBlue sm:text-5xl">Pratique Projet & Activités</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Bloc 1 : Développement de projets logiciels -->
+          <div class="editorial-card rounded-3xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block rounded-full bg-terracotta/10 px-3 py-1 font-mono text-xs text-terracotta font-medium">2025 – 2026</span>
+              <h3 class="mt-4 font-editorial text-2xl font-bold text-deepBlue">Développement de Projets Académiques & Personnels</h3>
+              <p class="mt-3 text-sm leading-relaxed text-inkMuted">
+                Conception et réalisation complète de solutions logicielles (Java/JavaFX, Laravel MVC, React/TypeScript, PHP/MySQL) incluant l’analyse fonctionnelle, la modélisation UML, le versionnement Git/GitHub et l’intégration d’API d’IA générative.
+              </p>
+            </div>
+            <p class="mt-6 pt-4 border-t border-deepBlue/10 font-mono text-xs text-olive">Tunis, Tunisie · Travail individuel & binôme</p>
+          </div>
+
+          <!-- Bloc 2 : Atelier pratique certifié -->
+          <div class="editorial-card rounded-3xl p-7 flex flex-col justify-between">
+            <div>
+              <span class="inline-block rounded-full bg-olive/10 px-3 py-1 font-mono text-xs text-olive font-medium">2026 · ESSECT Tunis</span>
+              <h3 class="mt-4 font-editorial text-2xl font-bold text-deepBlue">Atelier Pratique Certifié Power BI</h3>
+              <p class="mt-3 text-sm leading-relaxed text-inkMuted">
+                Participation à l’atelier pratique certifié <strong class="text-ink font-medium">Power BI Level 1</strong> au sein de l’ESSECT Tunis, axé sur la préparation des données, la modélisation analytique et la création de tableaux de bord décisionnels.
+              </p>
+            </div>
+            <p class="mt-6 pt-4 border-t border-deepBlue/10 font-mono text-xs text-deepBlue">Business Intelligence & Data Visualization</p>
+          </div>
+
+          <!-- Bloc 3 : Objectif Stage PFE -->
+          <div class="editorial-card rounded-3xl p-7 flex flex-col justify-between border-terracotta/30 bg-white">
+            <div>
+              <span class="inline-block rounded-full bg-warmBeige/60 px-3 py-1 font-mono text-xs text-ink font-semibold">Février – Juin 2027</span>
+              <h3 class="mt-4 font-editorial text-2xl font-bold text-terracotta">Recherche de Stage PFE (4 mois)</h3>
+              <p class="mt-3 text-sm leading-relaxed text-inkMuted">
+                Disponible à partir de février 2027 pour un stage de Projet de Fin d’Études dans les domaines de l’<strong class="text-ink font-medium">Intelligence Artificielle</strong>, de la <strong class="text-ink font-medium">Data</strong> ou du <strong class="text-ink font-medium">Développement Logiciel</strong> au sein d’une équipe collaborative.
+              </p>
+            </div>
+            <a href="#contact" class="mt-6 pt-4 border-t border-deepBlue/10 inline-flex items-center gap-2 font-mono text-xs font-semibold text-terracotta hover:underline">
+              <span>Proposer une opportunité PFE →</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         07 — CERTIFICATIONS & LANGUAGES
+    ====================================================================== -->
+    <section id="certifications" class="py-20 border-t border-deepBlue/10">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 reveal">
+        <div class="mb-12">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta">07 — Reconnaissances & Communication</span>
+          <h2 class="mt-2 font-editorial text-4xl font-bold text-deepBlue sm:text-5xl">Certifications & Langues</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-2">
+          <!-- Colonne Certifications -->
+          <div class="editorial-card rounded-3xl p-7 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between border-b border-deepBlue/10 pb-4">
+              <h3 class="font-editorial text-2xl font-bold text-deepBlue">Certifications</h3>
+              <span class="font-mono text-xs text-terracotta">2026</span>
+            </div>
+
+            <div class="space-y-5">
+              <div class="rounded-2xl bg-cream/90 p-5 border border-deepBlue/10">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-semibold text-deepBlue">Power BI Level 1 — Atelier Pratique Certifié</h4>
+                  <span class="rounded-full bg-olive/15 px-2.5 py-0.5 font-mono text-xs text-olive font-medium">2026</span>
+                </div>
+                <p class="mt-1 text-sm text-inkMuted">ESSECT Tunis — Business Intelligence & Analyse de données</p>
+              </div>
+
+              <div class="rounded-2xl bg-cream/90 p-5 border border-deepBlue/10">
+                <div class="flex items-start justify-between gap-2">
+                  <h4 class="font-semibold text-deepBlue">Certification en Langue Anglaise — Niveau A2.2</h4>
+                  <span class="rounded-full bg-deepBlue/10 px-2.5 py-0.5 font-mono text-xs text-deepBlue font-medium">2026</span>
+                </div>
+                <p class="mt-1 text-sm text-inkMuted">Validation officielle du niveau A2.2 avec progression continue</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Colonne Langues -->
+          <div class="editorial-card rounded-3xl p-7 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between border-b border-deepBlue/10 pb-4">
+              <h3 class="font-editorial text-2xl font-bold text-deepBlue">Langues</h3>
+              <span class="font-mono text-xs text-olive">Communication</span>
+            </div>
+
+            <div class="space-y-5">
+              <!-- Arabe -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-deepBlue">Arabe</span>
+                  <span class="font-mono text-xs text-terracotta font-medium">Langue maternelle</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-creamDark overflow-hidden">
+                  <div class="h-full w-full rounded-full bg-terracotta"></div>
+                </div>
+              </div>
+
+              <!-- Français -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-deepBlue">Français</span>
+                  <span class="font-mono text-xs text-olive font-medium">Courant</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-creamDark overflow-hidden">
+                  <div class="h-full w-[92%] rounded-full bg-olive"></div>
+                </div>
+              </div>
+
+              <!-- Anglais -->
+              <div class="space-y-2">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="font-semibold text-deepBlue">Anglais</span>
+                  <span class="font-mono text-xs text-deepBlue font-medium">Niveau A2.2 (En progression active)</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-creamDark overflow-hidden">
+                  <div class="h-full w-[55%] rounded-full bg-deepBlue"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         08 — CONTACT
+    ====================================================================== -->
+    <section id="contact" class="py-20 border-t border-deepBlue/10 bg-deepBlue text-cream">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8 reveal">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-warmBeige">08 — Contact</span>
+            <h2 class="font-editorial text-4xl font-bold sm:text-5xl leading-tight">
+              Échangeons autour d’un <span class="italic text-warmBeige">stage PFE</span> ou d’un projet.
+            </h2>
+            <p class="max-w-xl text-sm sm:text-base leading-relaxed text-cream/80">
+              Je suis à votre disposition pour tout entretien concernant un stage de fin d’études (Février – Juin 2027) en Intelligence Artificielle, Data ou Développement Logiciel.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="mailto:rahmawenzerfi@gmail.com" class="inline-flex items-center gap-2 rounded-full bg-terracotta px-6 py-3.5 text-sm font-semibold text-cream hover:bg-terracottaDark transition-colors">
+                <span>Envoyer un e-mail</span>
+              </a>
+              <button id="copy-email-btn" type="button" class="inline-flex items-center gap-2 rounded-full border border-cream/30 px-6 py-3.5 text-sm font-semibold text-cream hover:bg-cream/10 transition-colors">
+                <span>Copier : rahmawenzerfi@gmail.com</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Carte Coordonnées & Liens -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl border border-cream/15 bg-white/5 p-7 sm:p-8 backdrop-blur-sm space-y-5">
+              <div>
+                <span class="block font-mono text-[11px] uppercase tracking-wider text-warmBeige">Localisation</span>
+                <p class="mt-1 text-base font-medium text-cream">Tunis, Tunisie</p>
+              </div>
+
+              <div>
+                <span class="block font-mono text-[11px] uppercase tracking-wider text-warmBeige">Téléphone</span>
+                <a href="tel:+21697976272" class="mt-1 block text-base font-medium text-cream hover:text-warmBeige transition-colors">+216 97 976 272</a>
+              </div>
+
+              <div>
+                <span class="block font-mono text-[11px] uppercase tracking-wider text-warmBeige">E-mail professionnel</span>
+                <a href="mailto:rahmawenzerfi@gmail.com" class="mt-1 block text-base font-medium text-cream hover:text-warmBeige transition-colors">rahmawenzerfi@gmail.com</a>
+              </div>
+
+              <div class="pt-4 border-t border-cream/15 flex flex-wrap gap-4 text-sm">
+                <a href="https://www.linkedin.com/in/rahma-ouenzerfi" target="_blank" rel="noopener noreferrer" class="underline decoration-warmBeige underline-offset-4 hover:text-warmBeige transition-colors">
+                  LinkedIn ↗
+                </a>
+                <a href="https://github.com/rahmawenzerfi-maker" target="_blank" rel="noopener noreferrer" class="underline decoration-warmBeige underline-offset-4 hover:text-warmBeige transition-colors">
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-16 border-t border-cream/10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60">
+          <p>© 2026 Rahma Ouenzerfi — Portfolio Business Computing, IA & Data.</p>
+          <p class="font-mono">Conçu avec soin · Tunis, Tunisie</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       MODALE DÉTAIL DE PROJET
+  ====================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 p-4 backdrop-blur-sm">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-deepBlue/20 bg-cream p-6 sm:p-8 shadow-2xl">
+      <button id="close-modal-btn" aria-label="Fermer les détails du projet" class="absolute right-5 top-5 rounded-full border border-deepBlue/20 bg-white p-2 text-deepBlue hover:bg-terracotta hover:text-cream transition-colors">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modal-content" class="space-y-5">
+        <!-- Contenu injecté dynamiquement -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LOGIQUE INTERACTIVE & DONNÉES STRICTES DU CV
+  ====================================================================== -->
+  <script>
+    // Données strictes issues exclusivement du CV et des projets fournis par Rahma Ouenzerfi
+    const projectsData = [
+      {
+        id: 'wardrobe-iq',
+        title: 'Wardrobe IQ — Application de Gestion de Garde-Robe Numérique',
+        type: 'Projet Personnel · 2026 – En cours',
+        categories: ['web', 'ai'],
+        badgeColor: 'bg-terracotta text-cream',
+        problem: 'Difficulté à organiser, visualiser et filtrer efficacement une collection personnelle de vêtements au quotidien.',
+        objective: 'Concevoir une application web responsive permettant de numériser sa garde-robe et de préparer l’intégration de recommandations de tenues assistées par IA.',
+        role: 'Conception UI/UX minimaliste, développement front-end en React/TypeScript et intégration complète du back-end Supabase.',
+        highlights: [
+          'Opérations CRUD complètes pour la gestion des articles vestimentaires.',
+          'Upload, stockage sécurisé d’images et recherche dynamique multi-critères (catégorie, couleur, marque).',
+          'Authentification utilisateur, tableau de bord et base de données relationnelle via Supabase.',
+          'Extension en cours vers l’automatisation n8n et les recommandations de tenues par IA.'
+        ],
+        technologies: ['React.js', 'TypeScript', 'Vite', 'Tailwind CSS', 'Supabase', 'Git', 'GitHub', 'n8n (Prévu)', 'Intégration IA (Prévue)'],
+        availabilityNote: 'Projet en cours · Code source sur demande'
+      },
+      {
+        id: 'coach-ia',
+        title: 'Coach IA — Application Desktop Java & IA',
+        type: 'Projet · Tunis, Tunisie · 2025',
+        categories: ['desktop', 'ai'],
+        badgeColor: 'bg-deepBlue text-cream',
+        problem: 'Les gestionnaires de tâches classiques manquent d’accompagnement intelligent pour décomposer des objectifs complexes en étapes réalisables.',
+        objective: 'Développer une application desktop robuste de gestion personnelle des tâches enrichie par l’intelligence artificielle générative.',
+        role: 'Développeuse Java & IA : architecture 3 couches OOP, interface JavaFX, persistance MySQL, intégration Gemini API et modélisation UML.',
+        highlights: [
+          'Architecture Java OOP en 3 couches (Interface JavaFX / Logique métier / Base de données MySQL).',
+          'Gestion complète des tâches par catégories, niveaux de priorité, vue calendrier et suivi de progression.',
+          'Intégration de l’API Gemini pour la décomposition intelligente des tâches, la génération de plans personnalisés sur 7 jours et les recommandations IA.',
+          'Livraison du code source complet accompagné des diagrammes UML (classes et cas d’utilisation).'
+        ],
+        technologies: ['Java', 'JavaFX', 'MySQL', 'Architecture 3 couches OOP', 'API Gemini', 'UML'],
+        availabilityNote: 'Code source & diagrammes UML sur demande'
+      },
+      {
+        id: 'dreamscapes',
+        title: 'Dreamscapes — Moteur de Narration IA',
+        type: 'Projet Full-Stack · Tunis, Tunisie · 2025',
+        categories: ['web', 'ai'],
+        badgeColor: 'bg-olive text-cream',
+        problem: 'Besoin d’une architecture web maintenable capable d’orchestrer la génération d’histoires par IA et la création de contenus visuels.',
+        objective: 'Refondre la plateforme sur une architecture Laravel MVC solide combinant narration par LLMs et production visuelle générative.',
+        role: 'Développeuse Full-Stack : restructuration MVC sous Laravel et intégration des pipelines narratifs et visuels.',
+        highlights: [
+          'Refonte complète de la plateforme sur une architecture Laravel MVC propre et maintenable.',
+          'Intégration de modèles de langage (LLMs) pour la génération narrative structurée.',
+          'Couplage avec des outils de production visuelle générative (LTX Studio, Kling et Luma).'
+        ],
+        technologies: ['Laravel', 'Architecture MVC', 'PHP', 'LLMs', 'LTX Studio', 'Kling', 'Luma'],
+        availabilityNote: 'Démonstration & architecture sur demande'
+      },
+      {
+        id: 'study-productivity',
+        title: 'Application Desktop d’Étude & Productivité',
+        type: 'Projet Académique · 2026',
+        categories: ['desktop'],
+        badgeColor: 'bg-deepBlue text-cream',
+        problem: 'Les étudiants ont besoin d’un outil dédié pour structurer leurs objectifs académiques et suivre la régularité de leurs sessions d’étude.',
+        objective: 'Concevoir une application desktop intuitive dédiée à l’organisation personnelle et à la motivation des étudiants.',
+        role: 'Conception et développement de la logique métier en Java OOP et réalisation de l’interface graphique sous JavaFX.',
+        highlights: [
+          'Suivi structuré des objectifs académiques et des sessions d’étude.',
+          'Implémentation rigoureuse des principes de Programmation Orientée Objet (OOP) en Java.',
+          'Interface graphique ergonomique conçue avec JavaFX.'
+        ],
+        technologies: ['Java', 'JavaFX', 'Programmation Orientée Objet (OOP)'],
+        availabilityNote: 'Projet académique · Lien non public'
+      },
+      {
+        id: 'eclat',
+        title: 'ECLAT — Plateforme Web de Défis Communautaires',
+        type: 'Projet Académique en Binôme · 2026',
+        categories: ['web'],
+        badgeColor: 'bg-terracotta text-cream',
+        problem: 'Créer un espace web collaboratif structuré permettant d’animer des défis créatifs en ligne et de recueillir les votes de la communauté.',
+        objective: 'Développer une plateforme web dynamique reposant sur une architecture MVC claire et une base de données relationnelle MySQL.',
+        role: 'Développement en binôme (pair-programming), structuration MVC en PHP, gestion de la base SQL et intégration Git/GitHub.',
+        highlights: [
+          'Publication de défis en ligne, soumission de participations et système de vote communautaire.',
+          'Structuration du code en architecture MVC (PHP) et gestion de la base relationnelle MySQL.',
+          'Travail collaboratif en pair-programming avec gestion de versions sous Git et GitHub.'
+        ],
+        technologies: ['PHP', 'Architecture MVC', 'SQL (MySQL)', 'HTML5', 'CSS3', 'Git', 'GitHub'],
+        availabilityNote: 'Projet académique · Lien non public'
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projects-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectModal = document.getElementById('project-modal');
+    const modalContent = document.getElementById('modal-content');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    // Fonction d'affichage des cartes projets
+    function renderProjects(filter = 'all') {
+      projectsGrid.innerHTML = '';
+      const filtered = filter === 'all'
+        ? projectsData
+        : projectsData.filter((p) => p.categories.includes(filter));
+
+      filtered.forEach((project, index) => {
+        const card = document.createElement('article');
+        card.className = `editorial-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between ${
+          index === 0 && filter === 'all' ? 'lg:col-span-2' : ''
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+              <span class="rounded-full ${project.badgeColor} px-3.5 py-1 font-mono text-xs font-medium">
+                ${project.type}
+              </span>
+              <span class="font-mono text-xs text-inkMuted">0${index + 1}</span>
+            </div>
+
+            <h3 class="font-editorial text-2xl sm:text-3xl font-bold text-deepBlue leading-snug">
+              ${project.title}
+            </h3>
+
+            <div class="mt-4 grid grid-cols-1 ${index === 0 && filter === 'all' ? 'md:grid-cols-2 gap-5' : 'gap-3'} text-sm">
+              <div class="rounded-2xl bg-cream/90 p-4 border border-deepBlue/10">
+                <span class="block font-mono text-[11px] uppercase tracking-wider text-terracotta font-semibold">Problématique & Objectif</span>
+                <p class="mt-1.5 text-inkMuted leading-relaxed">${project.objective}</p>
+              </div>
+              <div class="rounded-2xl bg-cream/90 p-4 border border-deepBlue/10">
+                <span class="block font-mono text-[11px] uppercase tracking-wider text-olive font-semibold">Rôle & Contribution</span>
+                <p class="mt-1.5 text-inkMuted leading-relaxed">${project.role}</p>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <span class="block font-mono text-[11px] uppercase tracking-wider text-deepBlue mb-2">Fonctionnalités & Résultats clés :</span>
+              <ul class="space-y-1.5 text-sm text-inkMuted">
+                ${project.highlights.map(item => `
+                  <li class="flex items-start gap-2">
+                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"></span>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-deepBlue/10">
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              ${project.technologies.map(tech => `
+                <span class="rounded-lg bg-deepBlue/10 px-2.5 py-1 font-mono text-[11px] font-medium text-deepBlue">
+                  ${tech}
+                </span>
+              `).join('')}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button type="button" data-project-id="${project.id}" class="open-modal-btn inline-flex items-center gap-2 rounded-full bg-deepBlue px-5 py-2.5 text-xs font-semibold text-cream hover:bg-terracotta transition-colors">
+                <span>Fiche complète du projet</span>
+                <span>→</span>
+              </button>
+
+              <span class="inline-flex items-center gap-1.5 rounded-full border border-deepBlue/15 bg-cream px-3 py-1 font-mono text-[11px] text-inkMuted select-none">
+                <span class="h-1.5 w-1.5 rounded-full bg-softGold"></span>
+                <span>${project.availabilityNote}</span>
+              </span>
+            </div>
+          </div>
+        `;
+
+        projectsGrid.appendChild(card);
+      });
+
+      // Attacher les événements d'ouverture de modale
+      document.querySelectorAll('.open-modal-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const projectId = btn.getAttribute('data-project-id');
+          openProjectModal(projectId);
+        });
+      });
+    }
+
+    // Ouverture de la modale détaillée
+    function openProjectModal(projectId) {
+      const project = projectsData.find((p) => p.id === projectId);
+      if (!project) return;
+
+      modalContent.innerHTML = `
+        <span class="inline-block rounded-full ${project.badgeColor} px-3.5 py-1 font-mono text-xs font-medium">
+          ${project.type}
+        </span>
+        <h3 class="font-editorial text-3xl font-bold text-deepBlue pr-8">${project.title}</h3>
+
+        <div class="space-y-4 text-sm leading-relaxed text-inkMuted">
+          <div class="rounded-2xl bg-white/80 p-4 border border-deepBlue/10">
+            <strong class="block font-mono text-xs uppercase text-terracotta mb-1">Problème identifié</strong>
+            <p>${project.problem}</p>
+          </div>
+
+          <div class="rounded-2xl bg-white/80 p-4 border border-deepBlue/10">
+            <strong class="block font-mono text-xs uppercase text-deepBlue mb-1">Objectif du projet</strong>
+            <p>${project.objective}</p>
+          </div>
+
+          <div class="rounded-2xl bg-white/80 p-4 border border-deepBlue/10">
+            <strong class="block font-mono text-xs uppercase text-olive mb-1">Rôle & Contribution</strong>
+            <p>${project.role}</p>
+          </div>
+
+          <div>
+            <strong class="block font-mono text-xs uppercase text-deepBlue mb-2">Fonctionnalités & Livrables</strong>
+            <ul class="space-y-2">
+              ${project.highlights.map(h => `
+                <li class="flex items-start gap-2.5">
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-terracotta"></span>
+                  <span>${h}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div>
+            <strong class="block font-mono text-xs uppercase text-deepBlue mb-2">Stack Technique</strong>
+            <div class="flex flex-wrap gap-2">
+              ${project.technologies.map(t => `<span class="rounded-lg bg-warmBeige/45 px-3 py-1 font-mono text-xs text-ink">${t}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-deepBlue/10 flex flex-wrap items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-2 rounded-full border border-deepBlue/15 bg-white/80 px-3.5 py-1.5 font-mono text-xs text-inkMuted select-none">
+            <span class="h-2 w-2 rounded-full bg-softGold"></span>
+            <span>${project.availabilityNote}</span>
+          </span>
+          <button type="button" id="modal-bottom-close" class="inline-flex items-center gap-2 rounded-full bg-deepBlue px-5 py-2.5 text-xs font-semibold text-cream hover:bg-terracotta transition-colors">
+            <span>Fermer la fiche</span>
+          </button>
+        </div>
+      `;
+
+      projectModal.classList.remove('hidden');
+      projectModal.classList.add('flex');
+
+      const bottomCloseBtn = document.getElementById('modal-bottom-close');
+      if (bottomCloseBtn) {
+        bottomCloseBtn.addEventListener('click', () => {
+          projectModal.classList.add('hidden');
+          projectModal.classList.remove('flex');
+        });
+      }
+    }
+
+    closeModalBtn.addEventListener('click', () => {
+      projectModal.classList.add('hidden');
+      projectModal.classList.remove('flex');
+    });
+
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) {
+        projectModal.classList.add('hidden');
+        projectModal.classList.remove('flex');
+      }
+    });
+
+    // Gestion des boutons de filtre
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => {
+          b.classList.remove('active', 'bg-deepBlue', 'text-cream');
+          b.classList.add('bg-white/70', 'text-deepBlue', 'border', 'border-deepBlue/20');
+        });
+        btn.classList.add('active', 'bg-deepBlue', 'text-cream');
+        btn.classList.remove('bg-white/70', 'text-deepBlue', 'border', 'border-deepBlue/20');
+
+        renderProjects(btn.getAttribute('data-filter'));
+      });
+    });
+
+    // Initialisation de la grille projets
+    renderProjects('all');
+
+    // Notification Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      toastMsg.textContent = message;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3200);
+    }
+
+    // Copie de l'adresse email (compatible iframe)
+    document.getElementById('copy-email-btn').addEventListener('click', () => {
+      const tempInput = document.createElement('input');
+      tempInput.value = 'rahmawenzerfi@gmail.com';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast('Adresse e-mail copiée dans le presse-papiers !');
+    });
+
+    // Téléchargement fonctionnel d'une version imprimable et fidèle du CV
+    document.getElementById('download-cv-btn').addEventListener('click', () => {
+      const cvPrintableHtml = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>CV — Rahma Ouenzerfi</title>
+<style>
+  body { font-family: Georgia, serif; color: #23282D; max-width: 820px; margin: 32px auto; padding: 0 24px; line-height: 1.5; }
+  h1 { color: #344C67; margin-bottom: 4px; font-size: 28px; }
+  .subtitle { color: #A84F32; font-family: Arial, sans-serif; font-weight: bold; font-size: 13px; margin-bottom: 8px; }
+  .contact { font-family: Arial, sans-serif; font-size: 12px; color: #535A61; border-bottom: 2px solid #D6B77A; padding-bottom: 12px; margin-bottom: 18px; }
+  h2 { color: #344C67; font-size: 15px; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid #E9C98B; padding-bottom: 4px; margin-top: 20px; font-family: Arial, sans-serif; }
+  p, li { font-family: Arial, sans-serif; font-size: 12.5px; }
+  ul { padding-left: 18px; }
+  .item-title { font-weight: bold; color: #23282D; }
+  .meta { color: #4C6749; font-size: 12px; font-weight: bold; }
+</style>
+</head>
+<body>
+  <h1>RAHMA OUENZERFI</h1>
+  <div class="subtitle">Final-Year Business Computing Student (E-Business & Business Intelligence) | AI, Data & Software Development | PFE Internship Seeker (February – June 2027)</div>
+  <div class="contact">Tunis, Tunisia | +216 97976272 | rahmawenzerfi@gmail.com | linkedin.com/in/Rahma Ouenzerfi | github.com/rahmawenzerfi-maker</div>
+
+  <h2>Profil Professionnel</h2>
+  <p>Étudiante en dernière année de Business Computing à l'ESSECT Tunis, spécialisée en E-Business et passionnée par l'Intelligence Artificielle, la Data et le développement logiciel. Expérimentée à travers des projets académiques et personnels en développement web et mobile (HTML5, CSS3, JavaScript, PHP, Python, Java, Dart/Flutter, React) et bases de données relationnelles (Oracle SQL, PL/SQL, MySQL). À la recherche d'un stage PFE de 4 mois (Février – Juin 2027) en IA, Data ou Développement Logiciel.</p>
+
+  <h2>Formation</h2>
+  <p><span class="item-title">Licence en Business Computing — E-Business</span> | <span class="meta">2025 – 2027</span><br>École Supérieure des Sciences Économiques et Commerciales de Tunis (ESSECT), Université de Tunis — Montfleury, Tunisie</p>
+  <p><span class="item-title">Baccalauréat en Sciences Expérimentales (Session Principale)</span> | <span class="meta">2024</span><br>Lycée Sadiki (Sadeki), Tunis, Tunisie</p>
+
+  <h2>Compétences Techniques</h2>
+  <ul>
+    <li><strong>Bases de données & Backend :</strong> Oracle SQL, PL/SQL, MySQL, Supabase (Database, Auth, Storage), PDO, phpMyAdmin.</li>
+    <li><strong>Langages de programmation :</strong> Python, Java, PHP, SQL, JavaScript, TypeScript, Dart.</li>
+    <li><strong>Développement Web & Mobile :</strong> React.js, Vite, Laravel, Blade, HTML5, CSS3, Tailwind CSS, Bootstrap 5, JavaFX, FXML, Flutter.</li>
+    <li><strong>Ingénierie Logicielle :</strong> OOP, Architecture MVC, CRUD, UML (Use Case, Class, Sequence, Activity), PlantUML, draw.io, Agile/Scrum, Jira, Git, GitHub.</li>
+    <li><strong>Outils & Domaines :</strong> IntelliJ IDEA, VS Code, Android Studio, n8n, Canva, Outils IA (Gemini, ChatGPT, Claude), E-Commerce Operations, Minimalist UI Design, Digital Marketing.</li>
+  </ul>
+
+  <h2>Projets Réalisés</h2>
+  <ul>
+    <li><strong>Wardrobe IQ — Digital Wardrobe Management Application (2026 – En cours) :</strong> React.js, TypeScript, Vite, Tailwind CSS, Supabase, Git/GitHub, n8n & IA (prévu).</li>
+    <li><strong>Coach IA — Desktop Java Application (Tunis · 2025) :</strong> Architecture Java OOP 3 couches (JavaFX / logique métier / MySQL), API Gemini (plans 7 jours, décomposition de tâches), UML.</li>
+    <li><strong>Dreamscapes — Storytelling Engine (Tunis · 2025) :</strong> Refonte Laravel MVC, intégration LLMs et production visuelle via LTX Studio, Kling et Luma.</li>
+    <li><strong>Desktop Study & Productivity Management Application (2026) :</strong> Java, JavaFX, OOP.</li>
+    <li><strong>ECLAT — Community Challenges Web Platform (2026) :</strong> PHP, MVC, MySQL, HTML5, CSS3, Git/GitHub (projet en binôme).</li>
+  </ul>
+
+  <h2>Certifications, Langues & Soft Skills</h2>
+  <ul>
+    <li><strong>Certifications :</strong> Power BI Level 1 — Atelier Pratique Certifié (ESSECT Tunis, 2026) · Certification en Langue Anglaise — Niveau A2.2 (2026).</li>
+    <li><strong>Langues :</strong> Arabe (Langue maternelle), Français (Courant), Anglais (Niveau A2.2, en progression active).</li>
+    <li><strong>Soft Skills :</strong> Esprit analytique, sens de l'organisation, gestion du temps, travail en équipe, souci du détail, adaptabilité.</li>
+  </ul>
+</body>
+</html>`;
+
+      const blob = new Blob([cvPrintableHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'CV_Rahma_Ouenzerfi.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+
+      showToast('CV téléchargé (CV_Rahma_Ouenzerfi.html) !');
+    });
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Animation douce d'apparition au scroll
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
